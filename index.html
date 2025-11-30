@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алёна — репетитор английского для детей 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f0fdf4;
+      color: #0f172a; /* чёрный текст — по вашему запросу */
+      font-family: 'Comic Neue', 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .photo-frame {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      color: white;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.4);
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .subtitle {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #166534;
+      margin-bottom: 1.5rem;
+    }
+
+    /* CTA Buttons */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.6);
+    }
+
+    /* Section styling */
+    .section {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 6px 20px rgba(74, 222, 128, 0.12);
+      border: 1px solid #d1fae5;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      color: #047857;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* About me */
+    .about-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #dcfce7, #bbf7d0);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-weight: bold;
+      color: #065f46;
+    }
+
+    /* Reviews */
+    .reviews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .review {
+      background: #f8fafc;
+      border-left: 4px solid #22c55e;
+      padding: 1.4rem;
+      border-radius: 12px;
+      max-width: 300px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .review-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: #334155;
+    }
+    .review-author {
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .review-kid {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-top: 0.2rem;
+    }
+
+    /* Footer small CTA */
+    .footer-cta {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="container">
+    <div class="header">
+      <div class="photo-frame">👧</div>
+      <h1>Алёна Ушакова</h1>
+      <div class="subtitle">Репетитор английского языка для детей от 6 лет</div>
+      <div class="btn-group">
+        <a href="mailto:al3naush@yandex.ru" class="btn">✉️ Написать</a>
+        <a href="tel:+79130740079" class="btn">📞 Позвонить</a>
+      </div>
+    </div>
+
+    <!-- Обо мне -->
+    <section class="section">
+      <h2 class="section-title">Обо мне</h2>
+      <p class="about-text">
+        Преподаю английский уже <span class="highlight">6 лет</span>, из них <span class="highlight">4 года</span> работала в школе — знаю, как пробудить интерес даже у самых скромных малышей.  
+        <br><br>
+        Мои уроки — это не зубрёжка, а игры, песни, сказки и живое общение.  
+        <br><br>
+        <strong>Разговорю любого</strong>: от «Hello» до полноценных диалогов — легко, весело и без стресса.
+      </p>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section">
+      <h2 class="section-title">Отзывы родителей</h2>
+      <div class="reviews">
+        <div class="review">
+          <p class="review-text">«Сын (7 лет) раньше плакал при слове "английский". Через месяц занятий с Алёной сам бежит к ноутбуку — "Мам, у нас сегодня игра с животными!"»</p>
+          <div class="review-author">Анна, мама Максима</div>
+          <div class="review-kid">7 лет, 3 месяца занятий</div>
+        </div>
+        <div class="review">
+          <p class="review-text">«Невероятно терпеливая и креативная! Дочке 6, уже читает простые слова и поёт песенки. Занятия проходят как волшебство — ни минуты скуки.»</p>
+          <div class="review-author">Елена, мама Софии</div>
+          <div class="review-kid">6 лет, 5 месяцев занятий</div>
+        </div>
+        <div class="review">
+          <p class="review-text">«Репетитор, который действительно любит детей. Уроки проходят в ритме ребёнка — без давления, но с результатом. Рекомендую!»</p>
+          <div class="review-author">Олег, папа Артёма</div>
+          <div class="review-kid">8 лет, 1 год занятий</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-cta">
+      Готовы, чтобы ваш ребёнок <strong>полюбил английский</strong> с первого урока?  
+      <br>
+      <a href="mailto:al3naush@yandex.ru" style="color:#16a34a; font-weight:bold; text-decoration:underline;">Напишите мне — подберём удобное время!</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const symbols = ['🇬🇧', '📚', '🎒', '✏️', 'A', 'B', 'C', '🐶', '🐱', '🎈', '✨', '🔤', '🎧', '🐰'];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 35 + 12;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        this.opacity = Math.random() * 0.4 + 0.15;
+        this.rotate = Math.random() * 360;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.rotate += 0.5;
+
+        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotate * Math.PI / 180);
+        ctx.font = `bold ${this.size}px "Segoe UI Emoji", sans-serif`;
+        ctx.fillStyle = `hsl(${Math.random() * 30 + 120}, 75%, 55%)`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.symbol, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 40; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      gradient.addColorStop(0, '#f0fdf4');
+      gradient.addColorStop(1, '#e0f2e9');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
+
